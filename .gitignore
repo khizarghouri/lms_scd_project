@@ -1,0 +1,8 @@
+target/
+out/
+*.class
+.idea/
+*.iml
+.settings/
+app.log
+app.log.lck

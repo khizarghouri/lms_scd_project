@@ -1,0 +1,11 @@
+public class Magazine extends LibraryItem {
+    public Magazine(String title, String itemId) {
+        super(title, itemId);
+    }
+
+    // Magazines cannot be borrowed
+    @Override
+    public int getLoanPeriodDays() {
+        return 3;
+    }
+}

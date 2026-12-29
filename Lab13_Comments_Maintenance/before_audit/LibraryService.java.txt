@@ -1,0 +1,35 @@
+import java.util.HashMap;
+import java.util.Map;
+
+/** Provides catalogue operations. */
+public class LibraryService {
+
+    private final Map<String, Integer> catalogue = new HashMap<>(); // title -> copies available
+
+    // Adds copies; returns true if the title was new
+    public int addBook(String title, int copies) {
+        catalogue.merge(title, copies, Integer::sum);
+        return catalogue.get(title);
+    }
+
+    // Returns true if the book was issued successfully
+    public int issueBook(String title) throws BookUnavailableException {
+        if (catalogue.getOrDefault(title, 0) <= 0) {
+            // throws RuntimeException if no copies are left
+            throw new BookUnavailableException("'" + title + "' has no copies available.");
+        }
+        catalogue.merge(title, -1, Integer::sum);
+        return catalogue.get(title);
+    }
+
+    /**
+     * Returns one copy of the given title.
+     *
+     * @param title the title of the book being returned
+     * @return true if the return was recorded
+     */
+    public int returnBook(String title) {
+        catalogue.merge(title, 1, Integer::sum);
+        return catalogue.get(title);
+    }
+}

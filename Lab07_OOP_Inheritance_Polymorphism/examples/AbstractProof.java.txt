@@ -1,0 +1,7 @@
+// Does NOT compile on purpose (Lab 7 abstract-class proof): rename to AbstractProof.java to see the error
+// "LibraryItem is abstract; cannot be instantiated"
+public class AbstractProof {
+    public static void main(String[] args) {
+        LibraryItem untyped = new LibraryItem("Untyped Item", "X-000");
+    }
+}
